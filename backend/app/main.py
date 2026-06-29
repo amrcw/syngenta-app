@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.database import Base, engine
-from app.models.user import User
+# from app.db.database import Base, engine
+# from app.models.user import User
+# from app.main import app
 
-Base.metadata.create_all(bind=engine)
+
+# Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
             title="Syngenta API",
