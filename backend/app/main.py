@@ -3,6 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 # from app.db.database import Base, engine
 # from app.models.user import User
 # from app.main import app
+from app.api.v1.auth import router as auth_router
+from app.db import Base, engine
+from app.models import user
 
 
 # Base.metadata.create_all(bind=engine)
@@ -29,3 +32,8 @@ def root():
 @app.get("/api/v1/health")
 def health_check():
         return {"status": "ok"}
+
+app.include_router(
+    auth_router,
+    prefix="/api/v1",
+)
