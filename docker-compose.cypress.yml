@@ -1,0 +1,16 @@
+services:
+  cypress:
+    image: cypress/included:15.18.1
+    container_name: syngenta_cypress
+
+    working_dir: /e2e
+
+    volumes:
+      - ./frontend:/e2e
+      - frontend_node_modules:/e2e/node_modules
+
+    environment:
+      CYPRESS_baseUrl: http://frontend:5173
+
+    depends_on:
+      - frontend
