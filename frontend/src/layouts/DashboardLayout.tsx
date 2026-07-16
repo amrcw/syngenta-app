@@ -15,7 +15,10 @@ export function DashboardLayout() {
   return (
     <Container sx={{ py: 4 }}>
       <Stack spacing={3}>
-        <Typography variant="h4" fontWeight={700}>
+        <Typography
+          variant="h4"
+          sx={{ fontWeight: 700 }}
+        >
           Dashboard
         </Typography>
 

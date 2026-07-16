@@ -37,7 +37,9 @@ export class ErrorBoundary extends Component<Props, State> {
           }}
         >
           <Alert severity="error">
-            <Typography fontWeight={700}>Something went wrong.</Typography>
+            <Typography sx={{ fontWeight: 700 }}>
+              Something went wrong.
+            </Typography>
             <Button
               sx={{ mt: 2 }}
               variant="contained"

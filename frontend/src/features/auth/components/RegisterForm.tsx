@@ -39,7 +39,10 @@ export function RegisterForm() {
       spacing={2.5}
       sx={{ width: "100%" }}
     >
-      <Typography variant="h4" fontWeight={700}>
+      <Typography
+        variant="h4"
+        sx={{ fontWeight: 700 }}
+      >
         Register
       </Typography>
 
