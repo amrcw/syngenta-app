@@ -25,6 +25,11 @@ class Settings(BaseSettings):
     # Database
     # ==========================
     DATABASE_URL: str
+    # ==========================
+    # Test Database
+    # ==========================
+    TEST_DATABASE_URL: str | None = None
+
 
     # ==========================
     # JWT Authentication

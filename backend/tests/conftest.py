@@ -6,18 +6,33 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-os.environ["DATABASE_URL"] = (
-    "postgresql://syngenta_user:syngenta_password@postgres:5432/" "syngenta_test_db"
-)
+from dotenv import load_dotenv
+
+load_dotenv(".env.test", override=True)
+
+# os.environ["DATABASE_URL"] = (
+#     "postgresql://syngenta_user:syngenta_password@postgres:5432/" "syngenta_test_db"
+# )
+
+# TEST_DATABASE_URL = os.environ["DATABASE_URL"]
+
+
+DATABASE_URL = os.environ["DATABASE_URL"]
+
+# TEST_DATABASE_URL = os.getenv(
+#     "TEST_DATABASE_URL",
+#     "postgresql://syngenta_user:syngenta_password@postgres:5432/syngenta_test_db",
+# )
+
+# os.environ["DATABASE_URL"] = TEST_DATABASE_URL
 
 from app.db.base import Base  # noqa: E402
 from app.db.database import get_db  # noqa: E402
 from app.main import app  # noqa: E402
 
 
-TEST_DATABASE_URL = os.environ["DATABASE_URL"]
 
-test_engine = create_engine(TEST_DATABASE_URL)
+test_engine = create_engine(DATABASE_URL)
 
 TestingSessionLocal = sessionmaker(
     bind=test_engine,
