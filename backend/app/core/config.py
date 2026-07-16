@@ -1,7 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-
 # class Settings(BaseSettings):
 #     APP_NAME: str = "TaskFlow API"
 
@@ -20,8 +19,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 #         extra="ignore",
 #     )
 
+
 class Settings(BaseSettings):
-        # ==========================
+    # ==========================
     # Database
     # ==========================
     DATABASE_URL: str

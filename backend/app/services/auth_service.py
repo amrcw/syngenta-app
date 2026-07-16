@@ -17,9 +17,7 @@ class AuthService:
         self.user_repository = UserRepository(db)
 
     def register(self, user_data: UserCreate):
-        existing_user = self.user_repository.get_by_email(
-            user_data.email
-        )
+        existing_user = self.user_repository.get_by_email(user_data.email)
 
         if existing_user:
             raise HTTPException(
@@ -36,9 +34,7 @@ class AuthService:
         )
 
     def login(self, credentials: LoginRequest):
-        user = self.user_repository.get_by_email(
-            credentials.email
-        )
+        user = self.user_repository.get_by_email(credentials.email)
 
         if user is None:
             raise HTTPException(

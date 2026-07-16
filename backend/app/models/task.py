@@ -18,7 +18,9 @@ class Task(Base):
     status: Mapped[str] = mapped_column(String(50), default="todo")
     priority: Mapped[str] = mapped_column(String(50), default="medium")
 
-    assigned_to: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    assigned_to: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id"), nullable=True
+    )
 
     due_date: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
@@ -31,4 +33,6 @@ class Task(Base):
 
     project = relationship("Project", back_populates="tasks")
     assignee = relationship("User", back_populates="assigned_tasks")
-    comments = relationship("Comment", back_populates="task", cascade="all, delete-orphan")
+    comments = relationship(
+        "Comment", back_populates="task", cascade="all, delete-orphan"
+    )
